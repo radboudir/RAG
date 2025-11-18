@@ -134,7 +134,7 @@ const UploadModal: React.FC<UploadModalProps> = ({ isOpen, onClose, onUpload }) 
                             multiple 
                             className="hidden" 
                             onChange={handleFileChange} 
-                            accept=".pdf,.txt,.md"
+                            accept=".pdf,.txt,.md,.csv"
                         />
                         <label 
                             htmlFor="modal-file-upload" 
