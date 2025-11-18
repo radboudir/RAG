@@ -42,6 +42,7 @@ const App: React.FC = () => {
     }, [activeRagStoreName]);
     
     const checkApiKey = useCallback(async () => {
+        // Check if we're in AI Studio environment
         if (window.aistudio?.hasSelectedApiKey) {
             try {
                 const hasKey = await window.aistudio.hasSelectedApiKey();
@@ -50,6 +51,10 @@ const App: React.FC = () => {
                 console.error("Error checking for API key:", e);
                 setIsApiKeySelected(false); // Assume no key on error
             }
+        } else {
+            // Local development: check if API key is in environment
+            const apiKey = process.env.API_KEY || process.env.GEMINI_API_KEY;
+            setIsApiKeySelected(!!apiKey);
         }
     }, []);
 
@@ -115,8 +120,8 @@ const App: React.FC = () => {
                 console.error("Failed to open API key selection dialog", err);
             }
         } else {
-            console.log('window.aistudio.openSelectKey() not available.');
-            alert('API key selection is not available in this environment.');
+            // Local development: show instructions
+            alert('Running locally: Please set GEMINI_API_KEY in your .env.local file and restart the dev server.');
         }
     };
 
