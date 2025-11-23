@@ -137,8 +137,8 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onUpload, apiKeyError, fi
                 >
                     <div className="flex flex-col items-center justify-center">
                         <UploadCloudIcon />
-                        <p className="mt-4 text-lg text-gem-offwhite/80">Drag & drop your PDF, .txt, or .md file here.</p>
-                        <input id="file-upload" type="file" multiple className="hidden" onChange={handleFileChange} accept=".pdf,.txt,.md"/>
+                        <p className="mt-4 text-lg text-gem-offwhite/80">Drag & drop your PDF, .txt, .md, or .csv file here.</p>
+                        <input id="file-upload" type="file" multiple className="hidden" onChange={handleFileChange} accept=".pdf,.txt,.md,.csv"/>
                          <label 
                             htmlFor="file-upload" 
                             className="mt-4 cursor-pointer px-6 py-2 bg-gem-blue text-white rounded-full font-semibold hover:bg-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gem-onyx focus:ring-gem-blue" 
